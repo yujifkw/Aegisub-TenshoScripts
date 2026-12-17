@@ -3,7 +3,7 @@
     <img src="https://img.shields.io/badge/Lang-Português-green?style=for-the-badge&logo=brazil" alt="Português">
   </a>
   
-# Official Documentation: TenshoScripts v2.1.0
+# Official Documentation: TenshoScripts v2.1.1
 
 Welcome to the **TenshoScripts** manual. This toolkit was created to make your life easier when animating subtitles. Our main focus is to streamline and professionalize the subtitle workflow specifically for **YouTube**. Our engine ensures that your subtitles never break or get displaced while applying complex effects.
 
@@ -329,14 +329,16 @@ Brings the professional smooth movement of software like Premiere and After Effe
 <a id="en-translator"></a>
 
 ## 16. Smart Translation [Paid]
-Translates the selected lines with Gemini, sending the whole lyric together (plus the previous lines as context) so meaning, tone and pronouns stay consistent. Effects are kept.
+Translates the selected lines with AI (Claude, on the shared server), sending the whole lyric together (plus the previous lines as context) so meaning, tone and pronouns stay consistent. Effects are kept.
 
 * **Target Language:** language of the new text.
 * **Context/style (optional):** a hint for the AI, e.g. `anime opening, informal, slang`.
-* **Your own Gemini key (optional):** by default the tool uses the shared free quota (a daily character limit per license). If you hit the limit, or just prefer, paste your own free key from `aistudio.google.com/apikey`; it is saved only on your computer and is not counted in the shared quota.
+* **Your own Gemini key (optional):** by default the tool uses the shared quota included with your license (a daily character limit). If you hit the limit, or just prefer, paste your own free Gemini key from `aistudio.google.com/apikey`; the translation then runs on Gemini with your key, which is saved only on your computer and does not count toward the shared quota.
 * **Normal lines:** the initial tags (`\an`, `\pos`, `\fad`, colors...) are kept; tags in the middle of the text move along with the translation.
 * **Karaoke lines (`\k`):** the translation is split into words (or characters in Japanese/Korean) and the original duration is redistributed over them, so the line still ends at the same moment. Per-syllable effects are stretched across the new text, but will not match the original syllable by syllable.
-* **If it fails:** `quota` and `busy` messages mean the shared limit was reached (try later or use your own key).
+* **Languages:** English, Portuguese (BR), Spanish, Japanese, French, German, Italian, Russian and Korean.
+* **Remember Last:** keeps the language and context for the next run.
+* **If it fails:** `quota` and `busy` messages mean the shared limit was reached or the AI is overloaded (try again later or use your own key). A refused key means the Gemini key field is wrong; clear it to go back to the shared quota.
 
 <br />
 
@@ -360,7 +362,7 @@ Translates the selected lines with Gemini, sending the whole lyric together (plu
   </a>
 </div>
 
-# Documentação Oficial: TenshoScripts v2.1.0
+# Documentação Oficial: TenshoScripts v2.1.1
 
 Bem-vindo ao manual de uso do **TenshoScripts**. Este pacote foi criado para facilitar a sua vida na hora de animar legendas. Nosso foco principal é agilizar e profissionalizar o workflow de legendas voltadas exclusivamente para o **YouTube**. O nosso script garante que as suas legendas nunca quebrem ou saiam do lugar enquanto você aplica efeitos complexos.
 
@@ -389,6 +391,7 @@ Bem-vindo ao manual de uso do **TenshoScripts**. Este pacote foi criado para fac
 * [13. Onda Arco-Íris](#13-onda-arco-íris-pago)
 * [14. KaraFX (Karaoke & KReverso)](#14-karafx-karaoke--kreverso-pago)
 * [15. Curvas [BETA]](#15-curvas-pago---beta)
+* [16. Tradução Inteligente](#16-tradução-inteligente-pago)
 
 ---
 
@@ -685,14 +688,16 @@ Traz a movimentação suave profissional de programas como Premiere e After Effe
 <a id="pt-translator"></a>
 
 ## 16. Tradução Inteligente [Pago]
-Traduz as linhas selecionadas com o Gemini, enviando a letra inteira junta (mais as linhas anteriores como contexto) para manter sentido, tom e pronomes consistentes. Os efeitos são preservados.
+Traduz as linhas selecionadas com IA (Claude, no servidor compartilhado), enviando a letra inteira junta (mais as linhas anteriores como contexto) para manter sentido, tom e pronomes consistentes. Os efeitos são preservados.
 
 * **Idioma de Destino:** idioma do novo texto.
 * **Contexto/estilo (opcional):** uma dica para a IA, por exemplo `abertura de anime, informal, gírias`.
-* **Chave Gemini própria (opcional):** por padrão a ferramenta usa a cota gratuita compartilhada (um limite diário de caracteres por licença). Se atingir o limite, ou se preferir, cole sua chave gratuita de `aistudio.google.com/apikey`; ela fica salva só no seu computador e não conta na cota compartilhada.
+* **Chave Gemini própria (opcional):** por padrão a ferramenta usa a cota compartilhada que vem com a licença (um limite diário de caracteres). Se atingir o limite, ou se preferir, cole sua chave gratuita do Gemini de `aistudio.google.com/apikey`; a tradução passa a rodar no Gemini com a sua chave, que fica salva só no seu computador e não conta na cota compartilhada.
 * **Linhas normais:** as tags iniciais (`\an`, `\pos`, `\fad`, cores...) são mantidas; tags no meio do texto acompanham a tradução.
 * **Linhas de karaokê (`\k`):** a tradução é dividida em palavras (ou caracteres em japonês/coreano) e a duração original é redistribuída sobre elas, então a linha termina no mesmo instante. Efeitos por sílaba são esticados sobre o texto novo, mas não ficam iguais ao original sílaba por sílaba.
-* **Se falhar:** as mensagens `quota` e `busy` indicam que o limite compartilhado foi atingido (tente mais tarde ou use sua chave).
+* **Idiomas:** inglês, português (BR), espanhol, japonês, francês, alemão, italiano, russo e coreano.
+* **Lembrar Último:** guarda o idioma e o contexto para a próxima vez.
+* **Se falhar:** as mensagens `quota` e `busy` indicam que o limite compartilhado acabou ou que a IA está sobrecarregada (tente mais tarde ou use sua chave). Chave recusada quer dizer que o campo da chave Gemini está errado; apague-o para voltar à cota compartilhada.
 
 <br />
 

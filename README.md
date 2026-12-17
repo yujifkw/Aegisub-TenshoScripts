@@ -8,7 +8,7 @@
 
 <div align="left">
 
-  <h1>Aegisub - TenshoScripts v2.1.0</h1>
+  <h1>Aegisub - TenshoScripts v2.1.1</h1>
 
   <p>
     <strong>TenshoScripts</strong> is an essential automation toolkit for Aegisub, specifically developed for the <strong>Nerdcore</strong> and <strong>AMV</strong> scene. This version focuses on fundamental tools to streamline the subtitle workflow for YouTube, now powered by a smart, modular ecosystem.
@@ -64,6 +64,7 @@ Want to level up your subtitles? The **Exclusive** version automates complex eff
 | **Rainbow Wave** | Continuous, smooth chromatic modulation with ultra-precise temporal slicing (40ms), creating flawless fluid waves. | <img src="ASSETS/rainbow.gif" width="220"> |
 | **KaraFX** | Advanced syllable animation and progressive disappearance system based on original karaoke timings (`\k`). | <img src="ASSETS/reversek.gif" width="220"> |
 | **Curves [BETA]** | Advanced movement smoothing utilizing mathematical interpolation via Cubic Bézier Curves directly on the `\move` tag. | <img src="ASSETS/curves_loop.gif" width="220"> |
+| **Smart Translation** | Translates song lyrics with AI, sending the whole lyric at once so meaning and tone stay consistent. Keeps tags and effects, and redistributes `\k` karaoke timing over the new words. 9 languages; optional personal Gemini key. | [How it works](HELP.md#16-smart-translation-paid) |
 
 <br>
 
@@ -81,6 +82,8 @@ Want to level up your subtitles? The **Exclusive** version automates complex eff
 
 TenshoScripts now features a **Smart Auto-Updater**. You only need to install one file and the script will do the rest!
 
+> Using [**Aegisub Tensho Edition**](https://github.com/yujifkw/Aegisub-Tensho-Edition/releases/latest)? TenshoScripts is already built in, skip the steps below.
+
 1. Download the `TenshoScripts.lua` file on the [**Releases**](../../releases) page.
 2. Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%APPDATA%\Aegisub` and press Enter.
 3. Place the `.lua` file inside the `automation\autoload` folder.
@@ -91,7 +94,7 @@ TenshoScripts now features a **Smart Auto-Updater**. You only need to install on
 
 ## 🔗 Useful Links
 
-* [**Aegisub-Modified**](https://github.com/arch1t3cht/Aegisub/releases/tag/feature_12): Version with support for **Folders** (line organization) and dark theme.
+* [**Aegisub Tensho Edition**](https://github.com/yujifkw/Aegisub-Tensho-Edition/releases/latest): my Aegisub build with TenshoScripts built in, a YouTube preview, YTT export, folders and dark theme. Recommended.
 * [**YTSubConverter**](https://github.com/arcusmaximus/YTSubConverter): Essential converter for the `.ytt` format (YouTube).
 
 ---
@@ -119,7 +122,7 @@ This project is licensed under the **MIT License**. See the `LICENSE` file for m
 </div>
 
 <div align="left">
-  <h1>Aegisub - TenshoScripts v2.1.0</h1>
+  <h1>Aegisub - TenshoScripts v2.1.1</h1>
 
   <p>
     O <strong>TenshoScripts</strong> é um toolkit essencial de automação para Aegisub, desenvolvido especificamente para legendas da cena <strong>Nerdcore</strong> e <strong>AMVs</strong>. Esta versão foca em ferramentas fundamentais para agilizar o workflow de legendas para YouTube, trazendo agora um ecossistema inteligente e modular.
@@ -175,6 +178,7 @@ Deseja elevar o nível das suas legendas? A versão **Exclusive** automatiza efe
 | **Onda Arco-Íris** | Modulação cromática contínua e suave com fatiamento temporal de altíssima precisão (40ms), criando ondas fluidas perfeitas. | <img src="ASSETS/rainbow.gif" width="220"> |
 | **KaraFX** | Sistema avançado de animação de sílabas e desaparecimento progressivo baseado nas marcações originais de karaoke (`\k`). | <img src="ASSETS/reversek.gif" width="220"> |
 | **Curvas [BETA]** | Suavização avançada de movimento utilizando interpolação matemática por Curvas de Bézier Cúbicas diretamente na tag `\move`. | <img src="ASSETS/curves_loop.gif" width="220"> |
+| **Tradução Inteligente** | Traduz letras com IA, enviando a letra inteira de uma vez para manter sentido e tom. Preserva tags e efeitos e redistribui o tempo do karaokê `\k` sobre as palavras novas. 9 idiomas; chave Gemini própria opcional. | [Como funciona](HELP.md#16-tradução-inteligente-pago) |
 
 <br>
 
@@ -192,6 +196,8 @@ Deseja elevar o nível das suas legendas? A versão **Exclusive** automatiza efe
 
 O TenshoScripts agora possui um **Auto-Updater Inteligente**. Você só precisa instalar um arquivo e o script fará o resto!
 
+> Usa o [**Aegisub Tensho Edition**](https://github.com/yujifkw/Aegisub-Tensho-Edition/releases/latest)? O TenshoScripts já vem integrado, pule os passos abaixo.
+
 1. Baixe o arquivo `TenshoScripts.lua` na página de [**Releases**](../../releases).
 2. Pressione <kbd>Win</kbd> + <kbd>R</kbd>, digite `%APPDATA%\Aegisub` e dê Enter.
 3. Coloque o arquivo `.lua` dentro da pasta `automation\autoload`.
@@ -202,7 +208,7 @@ O TenshoScripts agora possui um **Auto-Updater Inteligente**. Você só precisa 
 
 ## 🔗 Links Úteis
 
-* [**Aegisub-Modified**](https://github.com/arch1t3cht/Aegisub/releases/tag/feature_12): Versão com suporte a **Pastas** (organização de linhas) e tema escuro.
+* [**Aegisub Tensho Edition**](https://github.com/yujifkw/Aegisub-Tensho-Edition/releases/latest): meu Aegisub com o TenshoScripts já integrado, prévia do YouTube, exportação para YTT, pastas e tema escuro. Recomendado.
 * [**YTSubConverter**](https://github.com/arcusmaximus/YTSubConverter): Conversor essencial para o formato `.ytt` (YouTube).
 
 ---

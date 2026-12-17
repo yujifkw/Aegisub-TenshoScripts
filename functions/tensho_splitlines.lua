@@ -1,4 +1,4 @@
--- version: 1.0.1
+-- version: 1.0.2
 -- Autor: Tenshy
 -- Descrição: Divide linhas longas de legenda em partes menores de forma inteligente, mantendo o limite ideal de caracteres por segundo (CPS) e legibilidade.
 
@@ -16,7 +16,17 @@ function tensho_splitlines_gui(subs, sel, ADD, ADP, ak)
     if btn ~= T("btn_apply") then return sel end
 
     local new_subs_indices = {}
-    
+
+    local resx, resy
+    for i = 1, #subs do
+        local l = subs[i]
+        if l.class == "info" then
+            if l.key == "PlayResX" then resx = tonumber(l.value) end
+            if l.key == "PlayResY" then resy = tonumber(l.value) end
+        elseif l.class == "dialogue" then break end
+    end
+    resx = resx or 1920; resy = resy or 1080
+
     for i = #sel, 1, -1 do
         local idx = sel[i]
         local line = subs[idx]
@@ -47,10 +57,21 @@ function tensho_splitlines_gui(subs, sel, ADD, ADP, ak)
         end
 
         -- 2. CALCULO DE POSIÇÃO
-        local orig_x, orig_y = line.text:match("\\pos%(([%d%.%-]+),([%d%.%-]+)%)")
-        if not orig_x then orig_x, orig_y = style.margin_l, style.margin_v end -- Fallback
-        orig_x, orig_y = tonumber(orig_x), tonumber(orig_y)
-        local align = tonumber(line.text:match("\\an(%d)") or line.text:match("\\an(%d)") or style.align)
+        local align = tonumber(line.text:match("\\an(%d)") or style.align) or 2
+        local px, py = line.text:match("\\pos%(%s*([%d%.%-]+)%s*,%s*([%d%.%-]+)%s*%)")
+        local orig_x, orig_y = tonumber(px), tonumber(py)
+        if not orig_x or not orig_y then
+            -- Sem \pos: posição padrão do Aegisub pelo alinhamento e margens
+            local ml = (line.margin_l or 0) > 0 and line.margin_l or (style.margin_l or 0)
+            local mr = (line.margin_r or 0) > 0 and line.margin_r or (style.margin_r or 0)
+            local mv = (line.margin_t or 0) > 0 and line.margin_t or (style.margin_t or 0)
+            if align % 3 == 1 then orig_x = ml
+            elseif align % 3 == 0 then orig_x = resx - mr
+            else orig_x = ml + (resx - ml - mr) / 2 end
+            if align >= 7 then orig_y = mv
+            elseif align >= 4 then orig_y = resy / 2
+            else orig_y = resy - mv end
+        end
         
         -- Calculamos a largura total para alinhar o início
         local text_clean = text_to_process:gsub("{[^}]*}", "")

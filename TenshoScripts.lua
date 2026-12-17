@@ -3,7 +3,7 @@
 script_name = "-TenshoScripts (Free)"
 script_description = "A suite of automation tools for subtitles."
 script_author = "Tenshy (@otenshy)"
-script_version = "2.1.0"
+script_version = "2.6.1"
 script_free = true
 script_namespace = "tenshy.TenshoScripts" 
 script_language = "en"
@@ -114,6 +114,21 @@ tensho_cfg = {
 
 local user_path = aegisub.decode_path("?user")
 local local_dir = user_path .. "\\TenshoScripts\\"
+
+-- Modo Edition: o loader roda dentro do Aegisub Tensho Edition (o instalador cria o marcador tensho-edition.json em ?data)
+local function ts_file_exists(path)
+    local f = io.open(path, "r")
+    if f then f:close() return true end
+    return false
+end
+local data_path = aegisub.decode_path("?data")
+TENSHO_EDITION = ts_file_exists(data_path .. "\\tensho-edition.json")
+-- No Edition os módulos vêm instalados junto do Mod (se a pasta existir); senão continua em ?user
+local edition_modules = false
+if TENSHO_EDITION and ts_file_exists(data_path .. "\\automation\\tensho\\core\\i18n.lua") then
+    local_dir = data_path .. "\\automation\\tensho\\"
+    edition_modules = true
+end
 local cfg_path = user_path .. "\\tensho_global.conf"
 local local_versions_file = local_dir .. "tensho_versions.conf"
 local github_raw_base = "https://raw.githubusercontent.com/yujifkw/Aegisub-TenshoScripts/modificacoes/"
@@ -226,14 +241,15 @@ function tensho_settings_gui(ADD)
         {class="dropdown", name="cfg_lang", items={T("lang_pt"), T("lang_en")}, value=lang_value, x=1, y=2},
         {class="label", label=T("cfg_alpha"), x=0, y=3},
         {class="dropdown", name="cfg_alpha", items={T("cfg_alpha_100"), T("cfg_alpha_hex")}, value=alpha_val, x=1, y=3},
-        {class="checkbox", name="cfg_update", label=T("cfg_update"), value=tensho_cfg.auto_update, x=0, y=4, width=2},
+        TENSHO_EDITION and {class="label", label=T("cfg_update_edition"), x=0, y=4, width=2}
+            or {class="checkbox", name="cfg_update", label=T("cfg_update"), value=tensho_cfg.auto_update, x=0, y=4, width=2},
     }
 
     if tensho_add_hints then tensho_add_hints(cfg_gui, "cfg") end
     local btn, res = ADD(cfg_gui, {T("btn_save"), T("btn_cancel")}, {ok=T("btn_save"), cancel=T("btn_cancel")})
     if btn == T("btn_save") then
         tensho_cfg.alpha_100 = (res.cfg_alpha == T("cfg_alpha_100"))
-        tensho_cfg.auto_update = res.cfg_update
+        if not TENSHO_EDITION then tensho_cfg.auto_update = res.cfg_update end
         tensho_cfg.lang = (res.cfg_lang == T("lang_pt")) and "pt" or "en"
         script_language = tensho_cfg.lang
         save_global_config()
@@ -281,15 +297,66 @@ if not _G.T then
     end
 end
 
+-- =========================================================================
+-- TABELA ÚNICA DE FERRAMENTAS
+-- =========================================================================
+-- "macro" é o nome fixo (em inglês, não traduzir) da macro de cada ferramenta: o atalho do Aegisub fica preso a esse nome
+local MENU_PREFIX = "TenshoScripts (Free)/"
+local TENSHO_TOOLS = {
+    { id = "fadeworks",  key = "tool_fade", macro = "Fadeworks", fn = "tensho_fadeworks_gui" },
+    { id = "gradient",   key = "tool_grad", macro = "Gradient", fn = "tensho_gradient_gui" },
+    { id = "flashes",    key = "tool_flash", macro = "Flashes", fn = "tensho_flashes_gui" },
+    { id = "transform",  key = "tool_trans", macro = "Transform", fn = "tensho_transform_gui" },
+    { id = "textfx",     key = "tool_textfx", macro = "Text and Font FX", fn = "tensho_textfx_gui" },
+    { id = "counter",    key = "tool_counter", macro = "Counter", fn = "tensho_counter_gui" },
+    { id = "shake",      key = "tool_shake", macro = "Shake", fn = "tensho_shake_gui" },
+    { id = "colortrack", key = "tool_ctrack", macro = "Color Tracker", fn = "tensho_colortrack_gui" },
+    { id = "ytkt",       key = "tool_ytkt", macro = "YtktFade", fn = "tensho_ytkt_fade_gui" },
+    { id = "splitlines", key = "tool_split", macro = "Split Lines", fn = "tensho_splitlines_gui" },
+    { id = "fixlines",   key = "tool_fix", macro = "Fix Lines", fn = "tensho_fixlines_gui" },
+}
+
+-- Ferramentas disponíveis nesta edição, na ordem do menu
+local function tensho_active_tools()
+    local list = {}
+    for _, t in ipairs(TENSHO_TOOLS) do
+        table.insert(list, t)
+    end
+    return list
+end
+
+-- Procura a ferramenta pelo texto traduzido escolhido no dropdown
+local function tensho_find_tool(label)
+    for _, t in ipairs(tensho_active_tools()) do
+        if T(t.key) == label then return t end
+    end
+    return nil
+end
+
+local function tensho_tool_error(ADD)
+    ADD({{class="label", label="Erro: A ferramenta selecionada não foi carregada corretamente."}}, {"OK"})
+end
+
+-- A global da função é resolvida na hora, porque os módulos carregam depois
+local function tensho_exec_tool(tool, subs, sel, ADD, ADP, ak)
+    local fn = _G[tool.fn]
+    if fn then return fn(subs, sel, ADD, ADP, ak) end
+    tensho_tool_error(ADD)
+    return nil
+end
+
 -- ==================================================================================================================================
 -- MACRO PRINCIPAL E LÓGICA DE INSTALAÇÃO GUI
 -- ==================================================================================================================================
 local function setup_session(ADD)
     -- 1. Verifica Modulos Faltando Fisicamente
     local missing = {}
-    for _, mod in ipairs(modules_to_sync) do
-        local f = io.open(local_dir .. mod:gsub("/", "\\"), "r")
-        if not f then table.insert(missing, mod) else f:close() end
+    -- No Edition os módulos vêm instalados com o Mod: não há o que baixar
+    if not edition_modules then
+        for _, mod in ipairs(modules_to_sync) do
+            local f = io.open(local_dir .. mod:gsub("/", "\\"), "r")
+            if not f then table.insert(missing, mod) else f:close() end
+        end
     end
 
     if #missing > 0 then
@@ -298,8 +365,8 @@ local function setup_session(ADD)
         if btn == T("btn_download") then perform_downloads(missing, nil) else return false end
     end
 
-    -- 2. Verifica Atualizacoes Se Permitido
-    if tensho_cfg.auto_update then
+    -- 2. Verifica Atualizacoes Se Permitido (no Edition o Mod se atualiza sozinho)
+    if tensho_cfg.auto_update and not TENSHO_EDITION then
         local vers_data = tensho_hidden_read(string.format('curl -s -f "%stensho_versions.txt"', github_raw_base))
 
         if vers_data ~= "" then
@@ -328,6 +395,59 @@ local function setup_session(ADD)
     return true
 end
 
+-- Janela nova do Edition (etapa 2.5): pelo painel lateral e pelas favoritas Alt-1..9 a ferramenta abre no visual do
+-- Edition (tensho.ui.display, sem o botão Voltar). Pelo menu Automação continua a janela antiga do Aegisub, com Voltar.
+-- A lógica da ferramenta é a mesma: só o ADD que ela recebe muda. Fora do Edition `tensho` não existe.
+local function tensho_panel_launch()
+    if not (tensho and tensho.ui and tensho.ui.display and tensho.ui.launched_from) then return false end
+    local ok, from = pcall(tensho.ui.launched_from)
+    return ok and from == "panel"
+end
+
+-- ADD (mesma assinatura de aegisub.dialog.display) que abre a janela nova com o título da ferramenta e o id do layout
+-- (ui-kit/layouts/<id>.json no Edition; sem layout para esse id, a janela usa o layout automático).
+-- 4º argumento opcional da ferramenta (ignorado pelo aegisub.dialog.display): { layout = "<id>" } escolhe o layout de um modo interno.
+-- O botão Voltar chega inteiro à janela (`back`): ela o esconde, a não ser que ele seja a aba de um modo (Gradient: Estilos -> Cores).
+-- `preview` liga a prévia em loop: a janela pede e tensho.ui.make_preview roda a MESMA função da ferramenta num arquivo de areia
+-- (cópia só da linha selecionada), com um ADD falso; o arquivo real e o "Lembrar último" não mudam.
+local function tensho_ui_add(tool, subs, sel)
+    -- A prévia de cada janela roda a função da própria janela: a aba Estilos do Gradient é outra função (tensho_gradient_styles_gui)
+    local function make_preview(layout)
+        if not (tensho.ui.make_preview and subs and sel) then return nil end
+        return tensho.ui.make_preview(subs, sel, function(sb, sel2, add, ak)
+            if layout == "gradient_styles" and tensho_gradient_styles_gui then
+                return tensho_gradient_styles_gui(sb, sel2, add, aegisub.decode_path, ak)
+            end
+            return tensho_exec_tool(tool, sb, sel2, add, aegisub.decode_path, ak)
+        end)
+    end
+    return function(gui, buttons, ids, opts)
+        local layout = tool.id
+        if type(opts) == "table" and type(opts.layout) == "string" and opts.layout ~= "" then layout = opts.layout end
+        local preview = make_preview(layout)
+        return tensho.ui.display(gui, buttons, ids, {title = T(tool.key), layout = layout, back = T("btn_back"), preview = preview})
+    end
+end
+
+-- Executa uma ferramenta direto (macro própria, com bind): mesma sessão e licença do menu mestre
+local function tensho_run_tool(tool, subs, sel, act)
+    local ADD = aegisub.dialog.display
+    local ADP = aegisub.decode_path
+    local ak = aegisub.cancel
+    local from_panel = tensho_panel_launch()
+
+    if not session_initialized then
+        if not setup_session(ADD) then return sel end
+    end
+
+    tensho_cfg.last_tool = T(tool.key)
+
+    -- Pelo painel: janela nova (o Voltar fica escondido pela janela); se a ferramenta mesmo assim devolver "BACK", não abre o menu mestre
+    local tool_add = from_panel and tensho_ui_add(tool, subs, sel) or ADD
+    local res_ferramenta = tensho_exec_tool(tool, subs, sel, tool_add, ADP, ak)
+    if res_ferramenta == "BACK" and not from_panel then return mostrar_gui_mestre(subs, sel, act) end
+end
+
 function mostrar_gui_mestre(subs, sel, act)
     local ADD = aegisub.dialog.display
     local ADP = aegisub.decode_path
@@ -341,7 +461,8 @@ function mostrar_gui_mestre(subs, sel, act)
     
     while menu_ativo do
         local botoes = {T("btn_exec"), T("btn_settings"), T("btn_cancel")}
-        local ferramentas = {T("tool_fade"), T("tool_grad"), T("tool_flash"), T("tool_trans"), T("tool_textfx"), T("tool_counter"), T("tool_shake"), T("tool_ctrack"), T("tool_ytkt"), T("tool_split"), T("tool_fix")}
+        local ferramentas = {}
+        for _, t in ipairs(tensho_active_tools()) do table.insert(ferramentas, T(t.key)) end
 
         local tool_valida = false
         for _, f in ipairs(ferramentas) do
@@ -364,22 +485,11 @@ function mostrar_gui_mestre(subs, sel, act)
             tensho_cfg.last_tool = res_main.tool_select
             local tool = res_main.tool_select
             local res_ferramenta = nil
+            local tool_def = tensho_find_tool(tool)
 
-            -- Chamadas das ferramentas
-            if tool == T("tool_fade") and tensho_fadeworks_gui then res_ferramenta = tensho_fadeworks_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_grad") and tensho_gradient_gui then res_ferramenta = tensho_gradient_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_flash") and tensho_flashes_gui then res_ferramenta = tensho_flashes_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_trans") and tensho_transform_gui then res_ferramenta = tensho_transform_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_textfx") and tensho_textfx_gui then res_ferramenta = tensho_textfx_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_counter") and tensho_counter_gui then res_ferramenta = tensho_counter_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_shake") and tensho_shake_gui then res_ferramenta = tensho_shake_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_split") and tensho_splitlines_gui then res_ferramenta = tensho_splitlines_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_ytkt") and tensho_ytkt_fade_gui then res_ferramenta = tensho_ytkt_fade_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_fix") and tensho_fixlines_gui then res_ferramenta = tensho_fixlines_gui(subs, sel, ADD, ADP, ak)
-            elseif tool == T("tool_ctrack") and tensho_colortrack_gui then res_ferramenta = tensho_colortrack_gui(subs, sel, ADD, ADP, ak)
-            else
-                ADD({{class="label", label="Erro: A ferramenta selecionada não foi carregada corretamente."}}, {"OK"})
-            end
+            -- Chamadas das ferramentas (tabela TENSHO_TOOLS)
+            if tool_def then res_ferramenta = tensho_exec_tool(tool_def, subs, sel, ADD, ADP, ak)
+            else tensho_tool_error(ADD) end
 
             if res_ferramenta ~= "BACK" then menu_ativo = false end
         else
@@ -389,3 +499,10 @@ function mostrar_gui_mestre(subs, sel, act)
 end
 
 aegisub.register_macro(script_name, script_description, mostrar_gui_mestre)
+
+-- Uma macro por ferramenta (para atalho no Aegisub); sem validação, sempre ativa, como o menu mestre
+for _, tool in ipairs(tensho_active_tools()) do
+    aegisub.register_macro(MENU_PREFIX .. tool.macro, T(tool.key), function(subs, sel, act)
+        return tensho_run_tool(tool, subs, sel, act)
+    end)
+end
