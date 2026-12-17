@@ -1,4 +1,4 @@
--- version: 1.0.5
+-- version: 1.0.6
 
 STAG = "^{\\[^}]-}" -- Tag de início de linha
 ATAG="{[*>]?\\[^}]-}" -- Qualquer tag
@@ -647,6 +647,10 @@ end
 -- Converte Hex Alpha (&HXX&) para Porcentagem (0-100)
 -- 00 (Visível) = 100% | FF (Invisível) = 0%
 function alpha_to_pct(hex_val)
+    -- Já é porcentagem (ex.: valor de intedit guardado no "Lembrar Último"): devolve como está
+    if type(hex_val) == "number" then return hex_val end
+    if type(hex_val) ~= "string" then return 100 end
+    if not hex_val:match("H%x%x") and tonumber(hex_val) then return tonumber(hex_val) end
     local num = tonumber(hex_val:match("H(%x%x)") or "00", 16) or 0
     return math.floor(((255 - num) / 255) * 100 + 0.5)
 end
