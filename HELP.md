@@ -338,6 +338,7 @@ Translates the selected lines with AI (Claude, on the shared server), sending th
 * **Karaoke lines (`\k`):** the translation is split into words (or characters in Japanese/Korean) and the original duration is redistributed over them, so the line still ends at the same moment. Per-syllable effects are stretched across the new text, but will not match the original syllable by syllable.
 * **Languages:** English, Portuguese (BR), Spanish, Japanese, French, German, Italian, Russian and Korean.
 * **Remember Last:** keeps the language and context for the next run.
+* **Review:** another tab in the same window, with no translation. *Fix grammar and accents* uses the AI in the chosen language and lists the changes before applying them. *Letters* sets the lines to all caps, lowercase, only the first letter of the line, or the first letter of every word; with the correction off it works offline. Tags, karaoke timing and effects do not change.
 * **If it fails:** `quota` and `busy` messages mean the shared limit was reached or the AI is overloaded (try again later or use your own key). A refused key means the Gemini key field is wrong; clear it to go back to the shared quota.
 
 <br />
@@ -697,6 +698,7 @@ Traduz as linhas selecionadas com IA (Claude, no servidor compartilhado), envian
 * **Linhas de karaokê (`\k`):** a tradução é dividida em palavras (ou caracteres em japonês/coreano) e a duração original é redistribuída sobre elas, então a linha termina no mesmo instante. Efeitos por sílaba são esticados sobre o texto novo, mas não ficam iguais ao original sílaba por sílaba.
 * **Idiomas:** inglês, português (BR), espanhol, japonês, francês, alemão, italiano, russo e coreano.
 * **Lembrar Último:** guarda o idioma e o contexto para a próxima vez.
+* **Revisar:** outra aba da mesma janela, sem traduzir. *Corrigir gramática e acentuação* usa a IA no idioma escolhido e mostra a lista de mudanças antes de aplicar. *Letras* deixa as linhas em maiúsculas, minúsculas, só com a primeira letra da linha ou com a primeira de cada palavra em maiúscula; sem a correção ligada, funciona sem internet. Tags, tempo do karaokê e efeitos não mudam.
 * **Se falhar:** as mensagens `quota` e `busy` indicam que o limite compartilhado acabou ou que a IA está sobrecarregada (tente mais tarde ou use sua chave). Chave recusada quer dizer que o campo da chave Gemini está errado; apague-o para voltar à cota compartilhada.
 
 <br />

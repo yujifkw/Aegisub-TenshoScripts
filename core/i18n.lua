@@ -1,4 +1,4 @@
--- version: 1.1.7
+-- version: 1.1.8
 
 i18n = {
     pt = {
@@ -182,7 +182,13 @@ i18n = {
         tr_err_bad_ai_key = "A chave Gemini informada foi recusada. Confira o campo ou apague-o para usar a cota compartilhada.",
         tr_err_no_ai = "O tradutor compartilhado ainda não foi configurado no servidor.",
         tr_err_ai = "A IA recusou o pedido (detalhe abaixo). Se persistir, envie esta mensagem para @otenshy.",
-        tr_err_id = "Erro: não foi possível identificar esta máquina/licença. Abra o tradutor pelo TenshoScripts."
+        tr_err_id = "Erro: não foi possível identificar esta máquina/licença. Abra o tradutor pelo TenshoScripts.",
+        btn_review = "Revisar", rev_section = "Revisar o texto (sem traduzir):",
+        rev_grammar = "Corrigir gramática e acentuação", rev_lang = "Idioma do texto:", rev_case = "Letras:",
+        rev_keep = "Manter como está", rev_upper = "TUDO MAIÚSCULO", rev_lower = "tudo minúsculo",
+        rev_line = "Só a primeira letra da linha", rev_word = "A Primeira De Cada Palavra",
+        rev_prog = "Revisando %d/%d...", rev_nothing = "Nada para corrigir nas linhas selecionadas.",
+        rev_changes = "%d linha(s) mudaram. Confira antes de aplicar:"
     },
     en = {
         -- Comuns
@@ -365,7 +371,13 @@ i18n = {
         tr_err_bad_ai_key = "The Gemini key you entered was rejected. Check the field or clear it to use the shared quota.",
         tr_err_no_ai = "The shared translator is not configured on the server yet.",
         tr_err_ai = "The AI rejected the request (details below). If it persists, send this message to @otenshy.",
-        tr_err_id = "Error: could not identify this machine/license. Open the translator through TenshoScripts."
+        tr_err_id = "Error: could not identify this machine/license. Open the translator through TenshoScripts.",
+        btn_review = "Review", rev_section = "Review the text (no translation):",
+        rev_grammar = "Fix grammar and accents", rev_lang = "Text language:", rev_case = "Letters:",
+        rev_keep = "Keep as is", rev_upper = "ALL CAPS", rev_lower = "all lowercase",
+        rev_line = "Only the first letter of the line", rev_word = "The First Of Every Word",
+        rev_prog = "Reviewing %d/%d...", rev_nothing = "Nothing to fix in the selected lines.",
+        rev_changes = "%d line(s) changed. Check them before applying:"
     }
 }
 
@@ -582,6 +594,9 @@ local tensho_hints = {
         h_trd_idioma_alvo = "Idioma para o qual as linhas selecionadas serão traduzidas.",
         h_trd_estilo = "Dica para a IA: gênero, tom ou contexto (ex.: música de anime, tom informal, gírias). A letra inteira já é enviada junta para manter o sentido.",
         h_trd_gem_key = "Opcional. Cole uma chave Gemini gratuita (aistudio.google.com/apikey) para não usar a cota compartilhada. Fica salva só neste computador.",
+        h_trd_rev_grammar = "Corrige ortografia, acentos e concordância com a IA, sem traduzir nem trocar gírias. Você confere as mudanças antes de aplicar.",
+        h_trd_rev_idioma = "Idioma em que as linhas selecionadas estão escritas.",
+        h_trd_rev_caixa = "Muda maiúsculas e minúsculas das linhas selecionadas. Tags, karaokê e efeitos não mudam.",
     },
     en = {
         h_rem_last = "Saves these options and reopens the window with them next time.",
@@ -791,6 +806,9 @@ local tensho_hints = {
         h_trd_idioma_alvo = "Language the selected lines will be translated into.",
         h_trd_estilo = "Hint for the AI: genre, tone or context (e.g. anime song, informal, slang). The whole lyric is sent together to keep the meaning.",
         h_trd_gem_key = "Optional. Paste a free Gemini key (aistudio.google.com/apikey) to skip the shared quota. Saved only on this computer.",
+        h_trd_rev_grammar = "Fixes spelling, accents and agreement with the AI, without translating or replacing slang. You check the changes before applying.",
+        h_trd_rev_idioma = "Language the selected lines are written in.",
+        h_trd_rev_caixa = "Changes upper and lower case in the selected lines. Tags, karaoke and effects stay the same.",
     },
 }
 for lang, dicas in pairs(tensho_hints) do
